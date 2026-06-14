@@ -108,6 +108,89 @@
             --dark-text-on-green: #1a2e05;
         }
 
+        body.theme-worldcup {
+            --dark-purple: #0a1f11;
+            --primary-purple: #009c3b;
+            --secondary-purple: #ffdf00;
+            --accent-green: #ffdf00;
+            --accent-green-glow: rgba(255, 223, 0, 0.6);
+            --gradient-main: linear-gradient(135deg, #002776 0%, #009c3b 50%, #ffdf00 100%);
+            --gradient-btn: linear-gradient(135deg, #ffd700 0%, #daa520 100%); /* Gold Premium */
+            --shadow-glow: 0 0 20px rgba(0, 156, 59, 0.3);
+            --shadow-green-glow: 0 0 25px rgba(255, 215, 0, 0.5); /* Gold Glow */
+            --primary-color: #009c3b;
+            --primary-dark: #008030;
+            --dark-text-on-green: #1a1a1a;
+        }
+
+        body.theme-worldcup .btn-secondary {
+            background: rgba(0, 156, 59, 0.1);
+            border: 1px solid rgba(255, 223, 0, 0.3);
+            backdrop-filter: blur(12px);
+        }
+
+        body.theme-worldcup .btn-secondary:hover {
+            background: rgba(0, 156, 59, 0.25);
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 223, 0, 0.3);
+        }
+
+        body.theme-worldcup .logo-glow {
+            animation: logoPulseWC 4s ease-in-out infinite;
+        }
+
+        @keyframes logoPulseWC {
+            0%, 100% {
+                box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1), 0 0 20px rgba(0, 156, 59, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(255, 223, 0, 0.3), 0 0 40px rgba(0, 156, 59, 0.6);
+            }
+        }
+
+        /* Stadium Lights */
+        .stadium-light {
+            position: fixed;
+            bottom: -10vh;
+            width: 15vw;
+            height: 150vh;
+            background: linear-gradient(to top, rgba(255, 255, 255, 0.08) 0%, transparent 100%);
+            transform-origin: bottom center;
+            z-index: -2;
+            pointer-events: none;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            filter: blur(20px);
+        }
+        .light-1 {
+            left: 5%;
+            animation: sweep 12s ease-in-out infinite alternate;
+        }
+        .light-2 {
+            right: 5%;
+            animation: sweep 15s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes sweep {
+            0% { transform: rotate(-40deg); }
+            100% { transform: rotate(40deg); }
+        }
+
+        /* Bolas flutuantes */
+        .floating-soccer-ball {
+            position: fixed;
+            bottom: -50px;
+            font-size: 2rem;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.4;
+            animation: floatUp 8s linear forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--dark-purple);
@@ -1635,78 +1718,73 @@ END:VCARD`;
             });
         });
 
-        /* Configuração do Particles.js - Estilo Sutil Premium */
-        particlesJS("particles-js", {
-            "particles": {
-                "number": {
-                    "value": 30, /* Menos partículas para um visual mais limpo */
-                    "density": { "enable": true, "value_area": 800 }
-                },
-                "color": { "value": "#ffffff" /* Branco para melhor contraste com o fundo escuro */ },
-                "shape": {
-                    "type": "circle",
-                    "stroke": { "width": 0, "color": "#000000" },
-                    "polygon": { "nb_sides": 5 }
-                },
-                "opacity": {
-                    "value": 0.3, /* Mais sutil */
-                    "random": true,
-                    "anim": {
+        /* Configuração do Particles.js - Estilo Sutil Premium ou Confetes (Copa) */
+        function initParticles() {
+            const isWorldCupTheme = document.body.classList.contains('theme-worldcup');
+
+            particlesJS("particles-js", {
+                "particles": {
+                    "number": {
+                        "value": isWorldCupTheme ? 80 : 30,
+                        "density": { "enable": true, "value_area": 800 }
+                    },
+                    "color": { "value": isWorldCupTheme ? ["#009c3b", "#ffdf00", "#002776", "#ffffff"] : "#ffffff" },
+                    "shape": {
+                        "type": isWorldCupTheme ? ["circle", "polygon"] : "circle",
+                        "stroke": { "width": 0, "color": "#000000" },
+                        "polygon": { "nb_sides": 5 }
+                    },
+                    "opacity": {
+                        "value": isWorldCupTheme ? 0.8 : 0.3,
+                        "random": true,
+                        "anim": { "enable": true, "speed": 0.5, "opacity_min": 0.1, "sync": false }
+                    },
+                    "size": {
+                        "value": isWorldCupTheme ? 5 : 2,
+                        "random": true,
+                        "anim": { "enable": false, "speed": 40, "size_min": 0.1, "sync": false }
+                    },
+                    "line_linked": {
+                        "enable": !isWorldCupTheme,
+                        "distance": 150,
+                        "color": "#ffffff",
+                        "opacity": 0.1,
+                        "width": 1
+                    },
+                    "move": {
                         "enable": true,
-                        "speed": 0.5,
-                        "opacity_min": 0.1,
-                        "sync": false
+                        "speed": isWorldCupTheme ? 3 : 1,
+                        "direction": isWorldCupTheme ? "bottom" : "none",
+                        "random": true,
+                        "straight": false,
+                        "out_mode": "out",
+                        "bounce": false,
+                        "attract": { "enable": false, "rotateX": 600, "rotateY": 1200 }
                     }
                 },
-                "size": {
-                    "value": 2,
-                    "random": true,
-                    "anim": {
-                        "enable": false,
-                        "speed": 40,
-                        "size_min": 0.1,
-                        "sync": false
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": {
+                        "onhover": { "enable": true, "mode": "grab" },
+                        "onclick": { "enable": true, "mode": "push" },
+                        "resize": true
+                    },
+                    "modes": {
+                        "grab": { "distance": 140, "line_linked": { "opacity": 0.3 } },
+                        "bubble": { "distance": 400, "size": 40, "duration": 2, "opacity": 8, "speed": 3 },
+                        "repulse": { "distance": 200, "duration": 0.4 },
+                        "push": { "particles_nb": 2 },
+                        "remove": { "particles_nb": 2 }
                     }
                 },
-                "line_linked": {
-                    "enable": true,
-                    "distance": 150,
-                    "color": "#ffffff",
-                    "opacity": 0.1, /* Linhas bem sutis */
-                    "width": 1
-                },
-                "move": {
-                    "enable": true,
-                    "speed": 1, /* Movimento lento e elegante */
-                    "direction": "none",
-                    "random": true,
-                    "straight": false,
-                    "out_mode": "out",
-                    "bounce": false,
-                    "attract": {
-                        "enable": false,
-                        "rotateX": 600,
-                        "rotateY": 1200
-                    }
-                }
-            },
-            "interactivity": {
-                "detect_on": "canvas",
-                "events": {
-                    "onhover": { "enable": true, "mode": "grab" }, /* Reativando interação leve */
-                    "onclick": { "enable": true, "mode": "push" },
-                    "resize": true
-                },
-                "modes": {
-                    "grab": { "distance": 140, "line_linked": { "opacity": 0.3 } },
-                    "bubble": { "distance": 400, "size": 40, "duration": 2, "opacity": 8, "speed": 3 },
-                    "repulse": { "distance": 200, "duration": 0.4 },
-                    "push": { "particles_nb": 2 },
-                    "remove": { "particles_nb": 2 }
-                }
-            },
-            "retina_detect": true
-        });
+                "retina_detect": true
+            });
+        }
+        
+        // Chamada inicial (vai ser re-chamada ou já chamada depois que a classe for adicionada)
+        // Como o DOM já carregou, mas a lógica da copa vem depois, a chamada oficial
+        // da copa vai ser dentro do listener de DOMContentLoaded.
+        setTimeout(initParticles, 100);
     </script>
     <!-- CHRISTMAS & INAUGURATION EXTRA -->
     <style>
@@ -1970,6 +2048,38 @@ END:VCARD`;
         // --- LOGICA DE NATAL & INAUGURAÇÃO ---
         document.addEventListener('DOMContentLoaded', () => {
             const today = new Date();
+
+            // --- LÓGICA COPA DO MUNDO ---
+            const wcStart = new Date('2026-06-11T00:00:00');
+            const wcEnd = new Date('2026-07-19T23:59:59');
+            if (today >= wcStart && today <= wcEnd) {
+                document.body.classList.add('theme-worldcup');
+                const titleH1 = document.querySelector('h1');
+                if (titleH1) {
+                    titleH1.innerHTML = 'Açaí Sabor da Terra 🇧🇷⚽';
+                }
+
+                // Luzes do estádio
+                const lightsHtml = `<div class="stadium-light light-1"></div><div class="stadium-light light-2"></div>`;
+                document.body.insertAdjacentHTML('afterbegin', lightsHtml);
+
+                // Bolas de Futebol flutuando
+                function startSoccerBalls() {
+                    const spawn = () => {
+                        const s = document.createElement('div');
+                        s.className = 'floating-soccer-ball';
+                        s.innerHTML = '⚽';
+                        s.style.left = (Math.random() * 90 + 5) + '%';
+                        s.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                        document.body.appendChild(s);
+                        setTimeout(() => s.remove(), 10000);
+                        setTimeout(spawn, Math.random() * 3000 + 1000);
+                    };
+                    setTimeout(spawn, 1000);
+                }
+                startSoccerBalls();
+            }
+
             const currentMonth = today.getMonth(); // 11 = Dez
             const currentYear = today.getFullYear();
             const inaugurationDate = new Date(currentYear, 11, 20); // 20 de Dezembro
