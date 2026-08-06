@@ -68,6 +68,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site-intro.css">
+    <script src="assets/js/site-intro.js" defer></script>
 
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 
@@ -898,6 +900,16 @@
 </head>
 
 <body class="flex items-center justify-center min-h-screen p-6">
+    <div id="site-intro" class="site-intro" role="status" aria-label="Carregando Açaí Sabor da Terra">
+        <video id="site-intro-video" class="site-intro__video" autoplay muted playsinline preload="auto"
+            poster="assets/media/entrada-poster.webp" disablepictureinpicture
+            controlslist="nodownload nofullscreen noplaybackrate" aria-hidden="true">
+            <source src="assets/media/entrada-sabor-da-terra.mp4" type="video/mp4">
+        </video>
+        <div class="site-intro__progress" aria-hidden="true"><span></span></div>
+        <span class="site-intro__sr-only">Preparando sua experiência</span>
+    </div>
+
     <div class="bg-orb orb-1"></div>
     <div class="bg-orb orb-2"></div>
     <div class="bg-orb orb-3"></div>
