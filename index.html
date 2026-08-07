@@ -36,7 +36,7 @@
       "image": "https://i.imgur.com/d1KJ35R.jpeg",
       "telephone": "+5588988229312",
       "url": "https://www.acaisabordaterra.com.br/",
-      "menu": "https://acaisabordaterra.deeliv.app",
+      "menu": "https://www.sabordaterrabitu.com.br",
       "servesCuisine": "Açaí",
       "address": {
         "@type": "PostalAddress",
@@ -952,7 +952,7 @@
         </div>
 
         <div class="space-y-4 mt-10 fade-in-up delay-2">
-            <a id="order-link" href="https://acaisabordaterra.deeliv.app/" target="_blank"
+            <a id="order-link" href="https://www.sabordaterrabitu.com.br" target="_blank"
                 class="flex items-center justify-center w-full p-4 rounded-full shadow-lg font-bold text-lg btn-primary hover-lift">
                 <i class="fa-solid fa-hand-pointer mr-3"></i><span>Peça por aqui</span>
             </a>
@@ -966,14 +966,6 @@
                     class="flex items-center justify-center w-full p-4 rounded-full font-medium btn-secondary hover-lift">
                     <i class="fa-solid fa-map-location-dot w-6 mr-3 text-[var(--accent-green)]"></i><span>Encontre nossa
                         Loja</span>
-                </a>
-                <a id="download-app-link"
-                    href="https://play.google.com/store/apps/details?id=v002.app.deeliv.acaisabordaterra"
-                    class="flex items-center justify-center w-full p-4 rounded-full font-medium btn-secondary hover-lift"
-                    target="_blank">
-                    <i class="fa-solid fa-mobile-alt w-6 mr-3 text-[var(--accent-green)]"></i>
-                    <span>Baixar nosso App</span>
-                </a>
                 </a>
                 <button onclick="document.getElementById('buffetModal').classList.remove('hidden')"
                     class="flex items-center justify-center w-full p-4 rounded-full font-medium btn-secondary hover-lift">
@@ -1079,7 +1071,7 @@
                                 class="hover:text-[#bef264] transition-colors">Termos de Uso</button></li>
                         <li><button onclick="openModal('privacyModal')"
                                 class="hover:text-[#bef264] transition-colors">Política de Privacidade</button></li>
-                        <li><a href="https://acaisabordaterra.deeliv.app/" target="_blank"
+                        <li><a href="https://www.sabordaterrabitu.com.br" target="_blank"
                                 class="hover:text-[#bef264] transition-colors">Faça seu Pedido</a></li>
                     </ul>
                 </div>
@@ -1480,12 +1472,11 @@
                 'whatsapp-link': { name: 'select_content', params: { content_type: 'social_link', item_id: 'whatsapp' } },
                 'facebook-link': { name: 'select_content', params: { content_type: 'social_link', item_id: 'facebook' } },
                 // Main Actions
-                'order-link': { name: 'begin_checkout', params: { content_type: 'main_button', item_id: 'order_deeliv' } },
+                'order-link': { name: 'begin_checkout', params: { content_type: 'main_button', item_id: 'order_sabor_da_terra' } },
 
                 // Secondary Actions
                 'rating-link': { name: 'generate_lead', params: { content_type: 'secondary_button', item_id: 'google_review' } },
                 'location-link': { name: 'select_content', params: { content_type: 'secondary_button', item_id: 'google_maps' } },
-                'download-app-link': { name: 'select_content', params: { content_type: 'secondary_button', item_id: 'download_app' } },
                 // Utility Buttons
                 'wifi-button': { name: 'select_content', params: { content_type: 'utility_button', item_id: 'wifi' } },
                 'qr-code-button': { name: 'select_content', params: { content_type: 'utility_button', item_id: 'qr_code' } },
@@ -1640,7 +1631,7 @@ END:VCARD`;
                 } else if (/retirada|buscar|pegar na loja|pickup/.test(msg)) {
                     botResponse = '🏪 Fazemos retirada! Basta pedir pelo nosso site e selecionar a opção de retirada.';
                 } else if (/cardapio|produtos|menu|tem o que|sabores|tamanhos|valores/.test(msg)) {
-                    botResponse = '🍨 Nosso cardápio está disponível no nosso site:<br><a href="https://acaisabordaterra.deeliv.app" target="_blank" class="chatbot-link">acaisabordaterra.deeliv.app</a>';
+                    botResponse = '🍨 Nosso cardápio está disponível no nosso novo site:<br><a href="https://www.sabordaterrabitu.com.br" target="_blank" class="chatbot-link">sabordaterrabitu.com.br</a>';
                 } else if (/fidelidade|selo|cartao fidelidade|promo/.test(msg)) {
                     botResponse = '🎁 Temos um <b>cartão fidelidade</b>: a cada 9 selos, você ganha um copo totalmente grátis! Peça o seu!';
                 } else if (/whatsapp|instagram|contato|rede social/.test(msg)) {
@@ -1654,9 +1645,9 @@ END:VCARD`;
                 } else if (/evento|festa|carrinho|personalizado|aniversario|casamento/.test(msg)) {
                     botResponse = '🎉 Temos carrinho de açaí para eventos! Fale com nosso time para orçamentos e disponibilidade.';
                 } else if (/app|aplicativo|baixar app|play store/.test(msg)) {
-                    botResponse = '📱 Baixe nosso app para uma experiência ainda melhor! <a href="https://play.google.com/store/apps/details?id=v002.app.deeliv.acaisabordaterra" target="_blank" class="chatbot-link">Clique aqui para baixar na Play Store</a>';
+                    botResponse = '📱 Não usamos mais aplicativo. Faça seu pedido pelo nosso novo site:<br><a href="https://www.sabordaterrabitu.com.br" target="_blank" class="chatbot-link">Clique aqui para pedir!</a>';
                 } else if (/pedido|quero pedir|fazer pedido|como pedir/.test(msg)) {
-                    botResponse = '🛒 Para fazer seu pedido, acesse nosso cardápio digital:<br><a href="https://acaisabordaterra.deeliv.app" target="_blank" class="chatbot-link">Clique aqui para pedir!</a>';
+                    botResponse = '🛒 Para fazer seu pedido, acesse nosso novo cardápio digital:<br><a href="https://www.sabordaterrabitu.com.br" target="_blank" class="chatbot-link">Clique aqui para pedir!</a>';
                 } else if (/promo|desconto|cupom/.test(msg)) {
                     botResponse = '🎁 Consulte nossas promoções e cupons no Instagram ou pergunte ao atendente!';
                 } else if (/ola|oi|eai|tudo bem|bom dia|boa tarde|boa noite|hey|hello/.test(msg)) {
