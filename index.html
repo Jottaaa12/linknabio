@@ -68,8 +68,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/site-intro.css">
-    <script src="assets/js/site-intro.js" defer></script>
 
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 
@@ -900,16 +898,6 @@
 </head>
 
 <body class="flex items-center justify-center min-h-screen p-6">
-    <div id="site-intro" class="site-intro" role="status" aria-label="Carregando Açaí Sabor da Terra">
-        <video id="site-intro-video" class="site-intro__video" autoplay muted playsinline preload="auto"
-            poster="assets/media/entrada-poster.webp" disablepictureinpicture
-            controlslist="nodownload nofullscreen noplaybackrate" aria-hidden="true">
-            <source src="assets/media/entrada-sabor-da-terra.mp4" type="video/mp4">
-        </video>
-        <div class="site-intro__progress" aria-hidden="true"><span></span></div>
-        <span class="site-intro__sr-only">Preparando sua experiência</span>
-    </div>
-
     <div class="bg-orb orb-1"></div>
     <div class="bg-orb orb-2"></div>
     <div class="bg-orb orb-3"></div>
@@ -939,10 +927,6 @@
                     class="text-2xl text-white/70 hover:text-[#E1306C] transition-all duration-300 transform hover:scale-125 hover:rotate-6">
                     <i class="fab fa-instagram"></i>
                 </a>
-                <a id="whatsapp-link" href="https://wa.me/5588988229312" target="_blank" aria-label="WhatsApp"
-                    class="text-2xl text-white/70 hover:text-[#25D366] transition-all duration-300 transform hover:scale-125 hover:-rotate-6">
-                    <i class="fab fa-whatsapp"></i>
-                </a>
                 <a id="facebook-link" href="https://www.facebook.com/profile.php?id=61572671844988&mibextid=ZbWKwL"
                     target="_blank" aria-label="Facebook"
                     class="text-2xl text-white/70 hover:text-[#1877F2] transition-all duration-300 transform hover:scale-125 hover:rotate-6">
@@ -951,21 +935,25 @@
             </div>
         </div>
 
-        <div class="space-y-4 mt-10 fade-in-up delay-2">
+        <div class="space-y-4 mt-10">
             <a id="order-link" href="https://www.sabordaterrabitu.com.br" target="_blank"
                 class="flex items-center justify-center w-full p-4 rounded-full shadow-lg font-bold text-lg btn-primary hover-lift">
-                <i class="fa-solid fa-hand-pointer mr-3"></i><span>Peça por aqui</span>
+                <i class="fa-solid fa-hand-pointer mr-3" aria-hidden="true"></i><span>Peça por aqui</span>
+            </a>
+
+            <a id="whatsapp-link" href="https://wa.me/5588988229312" target="_blank"
+                class="flex items-center justify-center w-full p-4 rounded-full font-medium btn-secondary hover-lift">
+                <i class="fa-brands fa-whatsapp w-6 mr-3 text-[var(--accent-green)]" aria-hidden="true"></i><span>Fale pelo WhatsApp</span>
             </a>
 
             <div class="space-y-4 pt-2">
-                <a id="rating-link" href="https://g.page/r/CdfFPeHDX5anEBE/review" target="_blank"
-                    class="flex items-center justify-center w-full p-4 rounded-full font-medium rating-btn hover-lift">
-                    <i class="fa-solid fa-star w-6 mr-3"></i><span>Avalie nosso Atendimento</span>
-                </a>
                 <a id="location-link" href="https://maps.app.goo.gl/bzaGzygRZ4emagVk8" target="_blank"
                     class="flex items-center justify-center w-full p-4 rounded-full font-medium btn-secondary hover-lift">
-                    <i class="fa-solid fa-map-location-dot w-6 mr-3 text-[var(--accent-green)]"></i><span>Encontre nossa
-                        Loja</span>
+                    <i class="fa-solid fa-map-location-dot w-6 mr-3 text-[var(--accent-green)]" aria-hidden="true"></i><span>Como chegar</span>
+                </a>
+                <a id="rating-link" href="https://g.page/r/CdfFPeHDX5anEBE/review" target="_blank"
+                    class="flex items-center justify-center w-full p-4 rounded-full font-medium rating-btn hover-lift">
+                    <i class="fa-solid fa-star w-6 mr-3" aria-hidden="true"></i><span>Avalie nosso Atendimento</span>
                 </a>
                 <button onclick="document.getElementById('buffetModal').classList.remove('hidden')"
                     class="flex items-center justify-center w-full p-4 rounded-full font-medium btn-secondary hover-lift">
