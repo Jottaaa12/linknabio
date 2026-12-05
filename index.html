@@ -1779,113 +1779,88 @@ END:VCARD`;
     </script>
     <!-- CHRISTMAS THEME -->
     <style>
-        /* --- CHRISTMAS THEME --- */
-        .christmas-lights-wrapper {
-            position: fixed;
-            top: -5px;
-            left: 0;
-            width: 100%;
-            height: 40px;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: 9999;
+        body.theme-christmas {
+            --dark-purple: #10081a;
+            background-image: radial-gradient(ellipse at 50% 3%, rgba(100, 45, 115, 0.48), transparent 31rem),
+                radial-gradient(ellipse at 100% 55%, rgba(25, 65, 48, 0.3), transparent 28rem);
+        }
+
+        .theme-christmas #logo {
+            border-color: #e9c589;
+            box-shadow: 0 0 0 4px #21112a, 0 0 0 5px rgba(233, 197, 137, 0.45),
+                0 0 34px rgba(239, 180, 109, 0.25);
         }
 
         .christmas-lights {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 12;
             display: flex;
-            justify-content: center;
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: max-content;
-            margin: 0;
-            padding: 0;
-            white-space: nowrap;
+            justify-content: space-around;
+            width: min(100%, 58rem);
+            margin: 0 auto;
+            padding: 0 0.4rem;
+            border-top: 1px solid rgba(232, 190, 128, 0.45);
+            list-style: none;
+            pointer-events: none;
         }
 
         .christmas-lights li {
             position: relative;
-            list-style: none;
-            margin: 0 10px;
-            padding: 0;
-            display: block;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #fff;
-            animation: flash 2s infinite alternate;
-            flex-shrink: 0;
+            top: 4px;
+            width: 5px;
+            height: 8px;
+            border-radius: 2px 2px 50% 50%;
+            color: #ffd893;
+            background: currentColor;
+            box-shadow: 0 0 9px currentColor;
         }
 
-        .christmas-lights li:nth-child(2n+1) {
-            background: #ff0000;
-            box-shadow: 0 0 10px #ff0000;
-            animation-duration: 1.2s;
+        .christmas-lights li::before {
+            content: '';
+            position: absolute;
+            inset: -4px 1px auto;
+            height: 4px;
+            background: #99754f;
+            border-radius: 1px;
         }
 
-        .christmas-lights li:nth-child(4n+2) {
-            background: #00ff00;
-            box-shadow: 0 0 10px #00ff00;
-            animation-duration: 1.8s;
-        }
+        .christmas-lights li:nth-child(4n + 2) { color: #b9d597; }
+        .christmas-lights li:nth-child(4n + 4) { color: #f5a0a2; }
 
-        .christmas-lights li:nth-child(3n+1) {
-            background: #ffd700;
-            box-shadow: 0 0 10px #ffd700;
-            animation-duration: 1.5s;
-        }
-
-        @keyframes flash {
-
-            0%,
-            100% {
-                opacity: 1;
-                transform: scale(1);
-                box-shadow: 0 0 20px currentColor;
-            }
-
-            50% {
-                opacity: 0.4;
-                transform: scale(0.8);
-                box-shadow: 0 0 0 transparent;
-            }
-        }
-
-        /* Flying Santa */
         .flying-santa {
             position: fixed;
-            left: -200px;
-            font-size: 2.5rem;
-            z-index: 9998;
+            top: clamp(42px, 12svh, 108px);
+            left: 0;
+            z-index: 11;
+            width: clamp(185px, 59vw, 350px);
+            height: auto;
             pointer-events: none;
-            white-space: nowrap;
-            animation: flySanta 6s linear forwards;
-            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
-            opacity: 0.7;
+            filter: drop-shadow(0 5px 14px rgba(25, 9, 20, 0.75));
+            animation: flySanta 6.8s linear 0.85s both;
         }
 
         @keyframes flySanta {
-            0% {
-                left: -200px;
-                transform: rotate(5deg);
-            }
-
-            100% {
-                left: 110vw;
-                transform: rotate(-5deg);
-            }
+            0% { transform: translate3d(-110%, 9px, 0) rotate(2deg); }
+            32% { transform: translate3d(calc(32vw - 75%), -8px, 0) rotate(-2deg); }
+            68% { transform: translate3d(calc(68vw - 32%), 6px, 0) rotate(1deg); }
+            100% { transform: translate3d(calc(100vw + 1rem), -22px, 0) rotate(-4deg); }
         }
 
-        /* Snowfall Canvas */
         .snowfall-canvas {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             pointer-events: none;
             z-index: 1;
-            /* Above background, below content */
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .flying-santa,
+            .snowfall-canvas {
+                display: none;
+            }
         }
     </style>
 
@@ -1930,57 +1905,69 @@ END:VCARD`;
         });
 
         function initChristmasTheme() {
-            // 1. Luzes
-            const wrapper = document.createElement('div');
-            wrapper.className = 'christmas-lights-wrapper';
+            document.body.classList.add('theme-christmas');
+
             const lights = document.createElement('ul');
             lights.className = 'christmas-lights';
-            for (let i = 0; i < 30; i++) lights.appendChild(document.createElement('li'));
-            wrapper.appendChild(lights);
-            document.body.prepend(wrapper);
+            lights.setAttribute('aria-hidden', 'true');
+            for (let i = 0; i < 28; i++) lights.appendChild(document.createElement('li'));
+            document.body.prepend(lights);
 
-            // 2. Neve (Canvas)
-            const canvas = document.createElement('canvas');
-            canvas.className = 'snowfall-canvas';
-            document.body.prepend(canvas);
-            const ctx = canvas.getContext('2d');
-            let w = window.innerWidth, h = window.innerHeight;
-            canvas.width = w; canvas.height = h;
-            const flakes = [];
-            const count = 15; // Suave
-            for (let i = 0; i < count; i++) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 3 + 1, s: Math.random() * 1 + 0.5 });
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-            function drawSnow() {
-                ctx.clearRect(0, 0, w, h);
-                ctx.fillStyle = "rgba(255,255,255,0.6)";
-                ctx.beginPath();
-                flakes.forEach(f => {
-                    ctx.moveTo(f.x, f.y);
-                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                    f.y += f.s;
-                    if (f.y > h) f.y = -10;
-                });
-                ctx.fill();
-                requestAnimationFrame(drawSnow);
-            }
-            drawSnow();
-            window.addEventListener('resize', () => { w = window.innerWidth; h = window.innerHeight; canvas.width = w; canvas.height = h; });
+            const santa = new Image(640, 320);
+            santa.className = 'flying-santa';
+            santa.alt = '';
+            santa.addEventListener('load', () => document.body.appendChild(santa), { once: true });
+            santa.addEventListener('animationend', () => santa.remove(), { once: true });
+            santa.src = 'assets/media/papai-noel-treno.webp';
 
-            // 3. Papai Noel
-            startSanta();
+            startSnowfall();
         }
 
-        function startSanta() {
-            const spawn = () => {
-                const s = document.createElement('div');
-                s.className = 'flying-santa';
-                s.innerHTML = '🎅🦌💨 <span style="font-size: 1rem; color: #fff;">Ho Ho Ho!</span>';
-                s.style.top = (Math.random() * 60 + 10) + '%';
-                document.body.appendChild(s);
-                setTimeout(() => s.remove(), 8000);
-                setTimeout(spawn, Math.random() * 20000 + 10000);
+        function startSnowfall() {
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            if (!context) return;
+
+            canvas.className = 'snowfall-canvas';
+            canvas.setAttribute('aria-hidden', 'true');
+            document.body.prepend(canvas);
+
+            const resize = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
             };
-            setTimeout(spawn, 2000);
+            resize();
+            window.addEventListener('resize', resize);
+
+            const flakes = Array.from({ length: 12 }, () => ({
+                x: Math.random(),
+                y: Math.random(),
+                radius: 0.8 + Math.random() * 1.4,
+                speed: 0.025 + Math.random() * 0.035
+            }));
+            let lastFrame;
+
+            function drawSnow(now) {
+                const elapsed = Math.min((now - (lastFrame ?? now)) / 1000, 0.05);
+                lastFrame = now;
+                const { width, height } = canvas;
+                context.clearRect(0, 0, width, height);
+                context.fillStyle = 'rgba(255, 240, 222, 0.45)';
+                context.beginPath();
+                for (const flake of flakes) {
+                    flake.y = (flake.y + flake.speed * elapsed) % 1;
+                    const x = flake.x * width;
+                    const y = flake.y * height;
+                    context.moveTo(x + flake.radius, y);
+                    context.arc(x, y, flake.radius, 0, Math.PI * 2);
+                }
+                context.fill();
+                requestAnimationFrame(drawSnow);
+            }
+
+            requestAnimationFrame(drawSnow);
         }
     </script>
 </body>
